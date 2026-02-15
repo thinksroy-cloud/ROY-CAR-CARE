@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../R"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "RCC 2"
+	}
+}

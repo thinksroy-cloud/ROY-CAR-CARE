@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROY CAR CARE - Premium Car & Bike Service & Detailing Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: 'Inter', sans-serif; color: #1a1a2e; background: #fff; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Navigation */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255,255,255,0.98); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(135deg, #0f4c75, #1a1a2e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-menu { display: flex; gap: 30px; list-style: none; }
+        .nav-link { font-weight: 500; color: #4a4a4a; position: relative; padding: 5px 0; }
+        .nav-link:hover, .nav-link.active { color: #1a1a2e; }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #0f4c75; transition: width 0.3s; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .btn-nav { background: linear-gradient(135deg, #0f4c75, #1a1a2e); color: white !important; padding: 12px 24px; border-radius: 50px; font-weight: 600; }
+        .btn-nav::after { display: none; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 25px; height: 2px; background: #1a1a2e; }
+        
+        /* Hero */
+        .hero { min-height: 80vh; background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(15,76,117,0.1) 0%, transparent 70%); }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: 3rem; font-weight: 800; color: white; margin-bottom: 20px; letter-spacing: 2px; }
+        .hero p { font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 40px; }
+        .trust-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .trust-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 20px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .trust-card i { font-size: 2rem; color: white; margin-bottom: 10px; display: block; }
+        .trust-card span { color: white; font-weight: 600; font-size: 0.9rem; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; margin-top: 40px; position: relative; z-index: 2; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border-radius: 50px; font-weight: 600; cursor: pointer; border: none; transition: transform 0.3s; }
+        .btn:hover { transform: translateY(-3px); }
+        .btn-primary { background: linear-gradient(135deg, #0f4c75, #1a1a2e); color: white; }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-tag { display: inline-block; padding: 8px 20px; background: #f8f9fa; color: #0f4c75; font-weight: 600; font-size: 0.85rem; border-radius: 50px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .section-header h2 { font-size: 2.2rem; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
+        
+        /* ============================================
+           CLEAN GALLERY - NO SLIDER, ALL IMAGES VISIBLE
+           ============================================ */
+        .gallery { background: #fff; }
+        
+        /* Gallery Grid - Simple clean layout */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+        
+        /* Gallery Item - Clean container */
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #0a0a0f 0%, #1a1a2e 25%, #16213e 50%);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            aspect-ratio: 4/3;
+        }
+        
+        /* Image - Perfect fit with contain */
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            background: transparent;
+            padding: 10px;
+        }
+        
+        /* Overlay - Clean text display */
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+        }
+        
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.75rem;
+            margin: 0;
+        }
+        
+        /* ============================================
+           RESPONSIVE GALLERY GRID
+           ============================================ */
+        @media (max-width: 1200px) {
+            .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        
+        @media (max-width: 992px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .trust-cards { grid-template-columns: repeat(2, 1fr); }
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .gallery-item { aspect-ratio: 1/1; }
+            .gallery-overlay { padding: 10px; }
+            .gallery-overlay h4 { font-size: 0.75rem; }
+            .gallery-overlay p { font-size: 0.65rem; }
+        }
+        
+        /* Floating Buttons */
+        .floating-whatsapp, .floating-call {
+            position: fixed;
+            bottom: 30px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            z-index: 999;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+        .floating-whatsapp { right: 30px; background: #25D366; }
+        .floating-call { right: 100px; background: #e94560; }
+        
+        /* Testimonials */
+        .testimonials { background: #f8f9fa; }
+        .testimonials-slider { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .testimonial-card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .testimonial-rating { color: #f4a261; margin-bottom: 15px; }
+        .testimonial-text { font-style: italic; color: #4a4a4a; margin-bottom: 20px; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .testimonial-author img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .testimonial-author h4 { font-size: 0.95rem; margin-bottom: 3px; }
+        .testimonial-author span { font-size: 0.85rem; color: #888; }
+        
+        /* Contact */
+        .contact { background: white; }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+        .contact-info h3 { font-size: 1.5rem; margin-bottom: 30px; }
+        .info-item { display: flex; gap: 20px; margin-bottom: 25px; }
+        .info-item i { width: 50px; height: 50px; background: #f8f9fa; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0f4c75; font-size: 1.2rem; }
+        .info-item h4 { font-size: 1rem; margin-bottom: 5px; }
+        .info-item p { color: #4a4a4a; margin: 0; }
+        .social-links { display: flex; gap: 15px; margin-top: 30px; }
+        .social-link { width: 45px; height: 45px; background: #f8f9fa; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1a1a2e; transition: background 0.3s; }
+        .social-link:hover { background: #0f4c75; color: white; }
+        .contact-map iframe { border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        
+        /* Footer */
+        .footer { background: linear-gradient(180deg, #0a1628 0%, #0d1b2a 100%); color: white; padding: 60px 0 30px; }
+        .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        .footer-logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; background: linear-gradient(135deg, #fff, #ccc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer-brand p { color: rgba(200,210,230,0.7); margin-top: 15px; line-height: 1.7; }
+        .footer-links h4, .footer-services h4, .footer-contact h4 { color: white; margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-links a, .footer-services a { color: rgba(200,210,230,0.7); display: block; padding: 8px 0; transition: color 0.3s; }
+        .footer-links a:hover, .footer-services a:hover { color: white; }
+        .footer-contact p { color: rgba(200,210,230,0.7); display: flex; gap: 12px; margin-bottom: 15px; }
+        .footer-bottom { border-top: 1px solid rgba(100,149,237,0.15); padding-top: 25px; text-align: center; }
+        .footer-bottom p { color: rgba(200,210,230,0.5); margin: 5px 0; font-size: 0.9rem; }
+        
+        @media (max-width: 1024px) {
+            .testimonials-slider { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-content { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-contact p { justify-content: center; }
+            .social-links { justify-content: center; }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: #1a1a2e; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/917980274483" class="floating-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:+917980274483" class="floating-call"><i class="fas fa-phone"></i></a>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">ROY CAR CARE</a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#contact" class="btn-nav">Book Service</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+    
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ROY CAR CARE</h1>
+            <p>Premium Car & Bike Service & Detailing Hub in Kolkata</p>
+            <div class="trust-cards">
+                <div class="trust-card"><i class="fas fa-user-cog"></i><span>Professional Technicians</span></div>
+                <div class="trust-card"><i class="fas fa-tools"></i><span>Genuine Parts</span></div>
+                <div class="trust-card"><i class="fas fa-stopwatch"></i><span>Fast Service</span></div>
+                <div class="trust-card"><i class="fas fa-star"></i><span>10000+ Happy Customers</span></div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Service</a>
+                <a href="tel:+917980274483" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Now</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section - ALL 10 IMAGES VISIBLE -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Work</span>
+                <h2>Gallery</h2>
+                <p>All our premium services displayed below</p>
+            </div>
+            
+            <!-- Gallery Grid - All 10 Images Shown Together -->
+            <div class="gallery-grid">
+                <!-- Image 1: Luxury Detailing -->
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-01-28 at 21.55.39 (1).jpeg" alt="ROY CAR CARE Premium Service - Luxury Car Detailing">
+                    <div class="gallery-overlay">
+                        <h4>✦ Luxury Detailing</h4>
+                        <p>Precision Meets Perfection</p>
+                    </div>
+                </div>
+                
+                <!-- Image 2: Oil Changing -->
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-01-29 at 03.09.12 2.jpeg" alt="Premium Car Detailing - Oil changing">
+                    <div class="gallery-overlay">
+                        <h4>🛢️ Oil Changing</h4>
+                        <p>Genuine & Transparent Service</p>
+                    </div>
+                </div>
+                
+                <!-- Image 3: Engine Service -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=800&q=85" alt="Engine Service">
+                    <div class="gallery-overlay">
+                        <h4>⚙️ Precision Engine Care</h4>
+                        <p>Unleash Peak Performance</p>
+                    </div>
+                </div>
+                
+                <!-- Image 4: Premium Car Wash -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=85" alt="Premium Car Wash">
+                    <div class="gallery-overlay">
+                        <h4>🫧 Premium Wash & Care</h4>
+                        <p>Mirror-Like Perfection</p>
+                    </div>
+                </div>
+                
+                <!-- Image 5: Bike Service -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=85" alt="Bike Service">
+                    <div class="gallery-overlay">
+                        <h4>🏍️ Elite Bike Care</h4>
+                        <p>Smooth Rides Guaranteed</p>
+                    </div>
+                </div>
+                
+                <!-- Image 6: Wheel Services -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=800&q=85" alt="Wheel Services">
+                    <div class="gallery-overlay">
+                        <h4>🛞 Wheel Excellence</h4>
+                        <p>Perfect Alignment</p>
+                    </div>
+                </div>
+                
+                <!-- Image 7: Body Shop -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=85" alt="Body Shop">
+                    <div class="gallery-overlay">
+                        <h4>💎 Expert Body Shop</h4>
+                        <p>Flawless Factory Finish</p>
+                    </div>
+                </div>
+                
+                <!-- Image 8: AC & Cooling -->
+                <div class="gallery-item">
+                    <img src="https://okcarhub.com/wp-content/uploads/2023/05/car-ac-repair-services.webp" alt="AC Repair Service">
+                    <div class="gallery-overlay">
+                        <h4>❄️ Climate Control</h4>
+                        <p>Ultimate Cool Comfort</p>
+                    </div>
+                </div>
+                
+                <!-- Image 9: Electrical Service -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=85" alt="Electrical Service">
+                    <div class="gallery-overlay">
+                        <h4>⚡ Electrical Mastery</h4>
+                        <p>Power Perfected</p>
+                    </div>
+                </div>
+                
+                <!-- Image 10: Premium Parking -->
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-01-28 at 21.55.39.jpeg" alt="ROY CAR CARE Spacious Parking Area">
+                    <div class="gallery-overlay">
+                        <h4>🅿️ Premium Parking</h4>
+                        <p>Space. Safety. Comfort.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Reviews</span>
+                <h2>What Our Customers Say</h2>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Excellent service! The team at ROY CAR CARE is highly professional. My car has never looked better."</p>
+                    <div class="testimonial-author">
+                        <img src="https://img.freepik.com/premium-photo/memoji-handsome-indian-guy-man-white-background-emoji-cartoon-character_826801-7987.jpg" alt="Customer">
+                        <div><h4>Rajesh Kumar</h4><span>Car Owner</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best bike service center in Kolkata! Honest diagnosis, genuine parts, and fair pricing."</p>
+                    <div class="testimonial-author">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrrxHmC1HqNo6NcyaxXZelGeVwhCknq3jgnzhamaVU48vE9auenbjMEF-bCyf0bkRNx6k&usqp=CAU" alt="Customer">
+                        <div><h4>Souvik Das</h4><span>Bike Owner</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Amazing experience! The ceramic coating transformed my car. Very skilled and friendly team."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pinimg.com/736x/8c/c2/a7/8cc2a76d37770cfa62c042a06082e5da.jpg" alt="Customer">
+                        <div><h4>Priya Sharma</h4><span>Car Owner</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact Us</span>
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Visit Our Workshop</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><h4>Address</h4><p>Jagatpur Main Rd, P.O.–Gouranganagar, P.S.–Baguiati, Kolkata, West Bengal— 700162</p></div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><h4>Phone</h4><p><a href="tel:+917980274483">+91 79802 74483</a></p><p><a href="tel:+916291720848">+91 62917 20848</a></p></div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><h4>Email</h4><p><a href="mailto:roycarcare17@gmail.com">roycarcare17@gmail.com</a></p></div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div><h4>Working Hours</h4><p>Monday to Sunday: 10:00 am-8:00 pm</p></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.043189234567!2d88.4!3d22.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM2JzAwLjAiTiA4OMKwMjQnMDAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo-text">ROY CAR CARE</span>
+                    <p><b>— Where Your Ride Gets The Best Attention</b></p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-services">
+                    <h4>Our Services</h4>
+                    <a href="#">Car & Bike Servicing</a>
+                    <a href="#">Engine Diagnostics</a>
+                    <a href="#">Premium Detailing</a>
+                    <a href="#">AC & Cooling</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Jagatpur Main Rd, Kolkata-700162</p>
+                    <p><i class="fas fa-phone"></i> +91 79802 74483</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; ROY CAR CARE | Your Vehicle, Our Responsibility</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,547 @@
+
+// ============================================
+// ROY CAR CARE - Premium Gallery JavaScript
+// Manual Controls Only • No Auto-Play
+// ============================================
+
+// Initialize AOS (Animate On Scroll)
+AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 100
+});
+
+// ============================================
+// PREMIUM GALLERY SLIDER - MANUAL CONTROL ONLY
+// ============================================
+function initGallerySlider() {
+    const track = document.getElementById('gallery-track');
+    const slides = track ? track.querySelectorAll('.gallery-slide') : [];
+    const prevBtn = document.getElementById('gallery-prev');
+    const nextBtn = document.getElementById('gallery-next');
+    const dotsContainer = document.getElementById('gallery-dots');
+    const progressBar = document.getElementById('progress-bar');
+    const currentSlideEl = document.getElementById('current-slide');
+    const totalSlidesEl = document.getElementById('total-slides');
+    
+    if (!track || slides.length === 0) return;
+    
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let touchStartX = 0;
+    let touchEndX = 0;
+    
+    // Set total slides count
+    totalSlidesEl.textContent = totalSlides;
+    
+    // Create dots
+    slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'gallery-dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+    
+    const dots = dotsContainer.querySelectorAll('.gallery-dot');
+    
+    // Update slide function - NO ANIMATIONS, INSTANT SWITCH
+    function updateSlide(index) {
+        // Update slides - instant visibility change
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === index) {
+                slide.classList.add('active');
+            }
+        });
+        
+        // Update dots
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+        
+        // Update progress bar
+        const progress = ((index + 1) / totalSlides) * 100;
+        progressBar.style.width = progress + '%';
+        
+        // Update counter
+        currentSlideEl.textContent = index + 1;
+    }
+    
+    // Go to specific slide
+    function goToSlide(index) {
+        currentIndex = index;
+        updateSlide(currentIndex);
+    }
+    
+    // Next slide
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlide(currentIndex);
+    }
+    
+    // Previous slide
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlide(currentIndex);
+    }
+    
+    // Event listeners - MANUAL CONTROLS ONLY
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+        });
+    }
+    
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+        });
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            prevSlide();
+        } else if (e.key === 'ArrowRight') {
+            nextSlide();
+        }
+    });
+    
+    // Touch/swipe support
+    track.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    
+    track.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    }, { passive: true });
+    
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        }
+    }
+    
+    // Initialize first slide
+    updateSlide(0);
+    
+    console.log('✅ Gallery initialized - Manual controls only, no auto-play');
+}
+
+// ============================================
+// SERVICES DATA
+// ============================================
+const servicesData = [
+    {
+        id: 1,
+        title: "Car & Bike Servicing & Maintenance",
+        shortDesc: "Complete servicing with engine oil change, filter replacement, and tune-up",
+        fullDesc: "Our comprehensive servicing ensures your vehicle performs at its best.",
+        icon: "fas fa-tools",
+        image: "WhatsApp Image 2026-01-29 at 03.09.12.jpeg",
+        time: "45 minutes",
+        benefits: "Improves engine life, Better mileage, Prevents breakdowns",
+        includes: ["Engine oil change", "Oil, air & fuel filter change", "General servicing", "Fluid level check", "Battery health check"],
+        category: ["car", "bike"]
+    },
+    {
+        id: 2,
+        title: "Engine Diagnostics & Performance",
+        shortDesc: "Computer diagnostics, transmission service, and exhaust system repair",
+        fullDesc: "State-of-the-art computer diagnostics to detect hidden issues early.",
+        icon: "fas fa-microchip",
+        image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80",
+        time: "30 minutes",
+        benefits: "Detects hidden problems, Improves engine efficiency",
+        includes: ["Computer diagnostics", "Error code reading", "Transmission service", "Exhaust repair"],
+        category: ["car", "bike", "repair"]
+    },
+    {
+        id: 3,
+        title: "Mechanical Repairs",
+        shortDesc: "Brake repair, suspension, clutch, gearbox, and engine overhaul",
+        fullDesc: "Expert mechanical repairs for all vehicle systems.",
+        icon: "fas fa-wrench",
+        image: "WhatsApp Image 2026-01-29 at 03.09.03.jpeg",
+        time: "2 hours",
+        benefits: "Ensures driving safety, Smooth handling",
+        includes: ["Brake repair", "Suspension repair", "Clutch plate change", "Gearbox repair"],
+        category: ["car", "bike", "repair"]
+    },
+    {
+        id: 4,
+        title: "Electrical & Electronics",
+        shortDesc: "Wiring repair, headlight restoration, battery and starter motor service",
+        fullDesc: "Complete electrical system diagnostics and repair.",
+        icon: "fas fa-bolt",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQiCq0Ju0ULaVRmWmZxwd9BTLvYjc4IiNMGg&s",
+        time: "30 minutes",
+        benefits: "Reliable starting, Bright lighting",
+        includes: ["Wiring repair", "Headlight restoration", "Battery service", "Alternator repair"],
+        category: ["car", "bike", "repair"]
+    },
+    {
+        id: 5,
+        title: "AC & Cooling System Service",
+        shortDesc: "Air conditioning repair, gas filling, and cooling system maintenance",
+        fullDesc: "Stay cool with our comprehensive AC services.",
+        icon: "fas fa-snowflake",
+        image: "https://okcarhub.com/wp-content/uploads/2023/05/car-ac-repair-services.webp",
+        time: "1 hour",
+        benefits: "Strong cooling, Comfortable driving",
+        includes: ["AC repair", "Gas filling", "Cooling system check", "Radiator service"],
+        category: ["car", "bike"]
+    },
+
+    {
+        id: 6,
+        title: "Tyres & Wheels Services",
+        shortDesc: "Tyre change, wheel alignment, balancing, and nitrogen air filling",
+        fullDesc: "Complete wheel care services.",
+        icon: "fas fa-circle-notch",
+        image: "https://wheelcare.in/wp-content/uploads/2022/01/Wheel-Installation.jpg",
+        time: "20 minutes",
+        benefits: "Smooth driving, Better mileage",
+        includes: ["Tyre change", "Wheel alignment", "Wheel balancing", "Nitrogen filling"],
+        category: ["car", "bike"]
+
+    },
+
+    {
+        id: 7,
+        title: "Washing & Cleaning Services",
+        shortDesc: "Foam wash, wax & polish, interior cleaning, and engine bay cleaning",
+        fullDesc: "Professional cleaning services.",
+        icon: "fas fa-spray-can",
+        image: "WhatsApp Image 2026-01-29 at 03.34.39.jpeg",
+        time: "30 minutes",
+        benefits: "Showroom-like shine, Removes dust",
+        includes: ["Foam wash", "Wax & polish", "Vacuuming", "Interior cleaning"],
+        category: ["car", "bike", "detailing"]
+    },
+    {
+        id: 8,
+        title: "Premium Detailing Services",
+        shortDesc: "Complete detailing with glass treatment, leather care, and ceramic coating",
+        fullDesc: "Luxury detailing services.",
+        icon: "fas fa-gem",
+        image: "WhatsApp Image 2026-01-28 at 21.55.40.jpeg",
+        time: "2 hours",
+        benefits: "Luxury finish, Protects surfaces",
+        includes: ["Premium detailing", "Glass treatment", "Leather care", "Paint correction"],
+        category: ["car", "bike", "detailing"]
+    },
+    {
+        id: 9,
+        title: "Body Shop & Painting",
+        shortDesc: "Dent repair, custom painting, anti-rust treatment, and silencer coating",
+        fullDesc: "Expert bodywork and painting services.",
+        icon: "fas fa-paint-roller",
+        image: "https://autobodysimpsonville.com/images/stock1.jpg",
+        time: "1 day",
+        benefits: "Restores new look, Protects from rust",
+        includes: ["Dent removal", "Paint jobs", "Custom painting", "Anti-rust treatment"],
+        category: ["car", "bike", "repair"]
+    },
+    {
+        id: 10,
+        title: "Coatings & Protection",
+        shortDesc: "Graphene/ceramic coating, PPF, Teflon coating, and sound damping",
+        fullDesc: "Advanced protection solutions.",
+        icon: "fas fa-shield-alt",
+        image: "https://lirp.cdn-website.com/9e0ead91/dms3rep/multi/opt/pit-stop-2-september-2024-640w.png",
+        time: "3 hours",
+        benefits: "Long-lasting shine, Scratch protection",
+        includes: ["Graphene coating", "Ceramic coating", "Teflon coating", "PPF application"],
+        category: ["car", "bike", "detailing"]
+    }
+];
+
+// ============================================
+// DOM ELEMENTS
+// ============================================
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+const navLinks = document.querySelectorAll('.nav-link');
+const servicesGrid = document.getElementById('services-grid');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const modal = document.getElementById('service-modal');
+const modalClose = document.getElementById('modal-close');
+const bookingForm = document.getElementById('booking-form');
+
+// ============================================
+// NAVBAR SCROLL EFFECT
+// ============================================
+function handleScroll() {
+    if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+    
+    let current = '';
+    const sections = document.querySelectorAll('section');
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+        }
+    });
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+        }
+    });
+}
+
+// ============================================
+// MOBILE MENU
+// ============================================
+function toggleMenu() {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+}
+
+function closeMenu() {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+}
+
+// ============================================
+// RENDER SERVICES
+// ============================================
+function renderServices(filter = 'all') {
+    servicesGrid.innerHTML = '';
+    
+    const filteredServices = filter === 'all' 
+        ? servicesData 
+        : servicesData.filter(service => service.category.includes(filter));
+    
+    filteredServices.forEach((service, index) => {
+        const card = document.createElement('div');
+        card.className = 'service-card';
+        card.setAttribute('data-aos', 'fade-up');
+        card.setAttribute('data-aos-delay', (index * 100));
+        
+        card.innerHTML = `
+            <div class="service-image">
+                <img src="${service.image}" alt="${service.title}">
+                <div class="service-icon">
+                    <i class="${service.icon}"></i>
+                </div>
+            </div>
+            <div class="service-content">
+                <h3>${service.title}</h3>
+                <p>${service.shortDesc}</p>
+                <div class="service-meta">
+                    <span class="service-time"><i class="far fa-clock"></i> ${service.time}</span>
+                    <button class="service-btn" onclick="openModal(${service.id})">View Details</button>
+                </div>
+            </div>
+        `;
+        
+        card.addEventListener('click', () => openModal(service.id));
+        servicesGrid.appendChild(card);
+    });
+    
+    AOS.refresh();
+}
+
+// ============================================
+// FILTER SERVICES
+// ============================================
+function filterServices(category) {
+    filterBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.filter === category) {
+            btn.classList.add('active');
+        }
+    });
+    
+    renderServices(category);
+}
+
+// ============================================
+// MODAL FUNCTIONS
+// ============================================
+function openModal(serviceId) {
+    const service = servicesData.find(s => s.id === serviceId);
+    if (!service) return;
+    
+    document.getElementById('modal-title').textContent = service.title;
+    document.getElementById('modal-icon').innerHTML = `<i class="${service.icon}"></i>`;
+    document.getElementById('modal-description').textContent = service.fullDesc;
+    document.getElementById('modal-time').innerHTML = `<i class="far fa-clock"></i> Estimated Time: ${service.time}`;
+    document.getElementById('modal-benefits').innerHTML = `<i class="fas fa-check-circle"></i> ${service.benefits}`;
+    
+    const includesHtml = `
+        <h4>What's Included:</h4>
+        <ul>
+            ${service.includes.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+    `;
+    document.getElementById('modal-includes').innerHTML = includesHtml;
+    
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// ============================================
+// SMOOTH SCROLL
+// ============================================
+function smoothScroll(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    
+    const targetSection = document.querySelector(targetId);
+    if (targetSection) {
+        targetSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+    
+    closeMenu();
+}
+
+// ============================================
+// FORM VALIDATION
+// ============================================
+function validateForm(formData) {
+    const name = formData.get('name');
+    const phone = formData.get('phone');
+    const vehicleType = formData.get('vehicle-type');
+    const brand = formData.get('brand');
+    const serviceType = formData.get('service-type');
+    const date = formData.get('date');
+    
+    if (!name || name.trim().length < 2) {
+        return 'Please enter a valid name';
+    }
+    
+    if (!phone || !/^[0-9]{10}$/.test(phone.replace(/\D/g, ''))) {
+        return 'Please enter a valid 10-digit phone number';
+    }
+    
+    if (!vehicleType) {
+        return 'Please select a vehicle type';
+    }
+    
+    if (!brand || brand.trim().length < 2) {
+        return 'Please enter your vehicle brand';
+    }
+    
+    if (!serviceType) {
+        return 'Please select a service type';
+    }
+    
+    if (!date) {
+        return 'Please select a preferred date';
+    }
+    
+    const selectedDate = new Date(date);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    if (selectedDate < today) {
+        return 'Please select a future date';
+    }
+    
+    return null;
+}
+
+function handleFormSubmit(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(bookingForm);
+    const submitBtn = bookingForm.querySelector('.btn-submit');
+    const originalText = submitBtn.innerHTML;
+    
+    const error = validateForm(formData);
+    if (error) {
+        alert(error);
+        return;
+    }
+    
+    submitBtn.innerHTML = '<span class="loading"></span> Processing...';
+    submitBtn.disabled = true;
+    
+    setTimeout(() => {
+        alert('Thank you! Your service booking request has been submitted. We will contact you shortly.');
+        bookingForm.reset();
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 2000);
+}
+
+// ============================================
+// INITIALIZE
+// ============================================
+document.addEventListener('DOMContentLoaded', () => {
+    // Render services
+    renderServices();
+    
+    // Event listeners
+    window.addEventListener('scroll', handleScroll);
+    
+    hamburger.addEventListener('click', toggleMenu);
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', smoothScroll);
+    });
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterServices(btn.dataset.filter);
+        });
+    });
+    
+    modalClose.addEventListener('click', closeModal);
+    
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+    
+    bookingForm.addEventListener('submit', handleFormSubmit);
+    
+    // Set minimum date for booking
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+    
+    // Initialize gallery - Manual controls only
+    initGallerySlider();
+    
+    console.log('✅ ROY CAR CARE Website Loaded Successfully!');
+});
+
